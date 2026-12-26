@@ -379,6 +379,18 @@ describe('Database', () => {
     ).to.equal(10)
   })
 
+  it('retains numeric zeros in products and standard deviations', () => {
+    const columns = [
+      ['Value', 0, 1, 1, null, 5],
+      ['Group', 'A', 'A', 'A', 'A', 'B']
+    ]
+    const criteria = [['Group', 'A']]
+
+    expect(database.DPRODUCT(columns, 'Value', criteria)).to.equal(0)
+    expect(database.DSTDEV(columns, 'Value', criteria)).to.approximately(Math.sqrt(1 / 3), 1e-12)
+    expect(database.DSTDEVP(columns, 'Value', criteria)).to.approximately(Math.sqrt(2 / 9), 1e-12)
+  })
+
   it('DPRODUCT', () => {
     expect(
       database.DPRODUCT(

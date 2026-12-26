@@ -8,7 +8,7 @@ function compact(array) {
   const result = []
 
   utils.arrayEach(array, (value) => {
-    if (value) {
+    if (value || value === 0) {
       result.push(value)
     }
   })
