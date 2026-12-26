@@ -4,6 +4,21 @@ import * as database from '../src/database.js'
 import * as error from '../src/utils/error.js'
 
 describe('Database', () => {
+  it('applies criteria to the first field regardless of column order', () => {
+    const status = ['Status', 'Paid', 'Void']
+    const net = ['Net', 100, -1000100]
+    const criteria = [['Status', 'Paid']]
+
+    for (const columns of [
+      [status, net],
+      [net, status]
+    ]) {
+      expect(database.DSUM(columns, 'Net', criteria)).to.equal(100)
+      expect(database.DCOUNT(columns, 'Net', criteria)).to.equal(1)
+      expect(database.DGET(columns, 'Net', criteria)).to.equal(100)
+    }
+  })
+
   it('DAVERAGE', () => {
     expect(
       database.DAVERAGE(
